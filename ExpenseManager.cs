@@ -24,25 +24,25 @@ public class ExpenseManager
         _nextId++;
         _expenses.Add(expense);
 
-        return expense;
+        return expense; 
     }
 
-    public bool Delete(int id)
-    {
-        Expense? expense = _expenses.Find(e => e.Id == id);
+    // public bool Delete(int id)
+    // {
+    //     Expense? expense = _expenses.Find(e => e.Id == id);
 
-        if (expense == null)
-        {
-            return false;
-        }
+    //     if (expense == null)
+    //     {
+    //         return false;
+    //     }
 
-        _expenses.Remove(expense);
+    //     _expenses.Remove(expense);
 
-        return true;
-    }
+    //     return true;
+    // }
 
-    public List<Expense> GetAll()
-    {
-        return new List<Expense>(_expenses);
-    }
+    // public List<Expense> GetAll()
+    // {
+    //     return new List<Expense>(_expenses);
+    // }
 }

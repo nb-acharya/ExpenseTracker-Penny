@@ -22,30 +22,47 @@ while (flag)
             case 1:
                 Console.WriteLine("ADD ITEM:");
                 Console.Write("Please enter Name");
-                string name = Console.ReadLine();
-                Console.Write("Please enter price: ");
-                string priceInput = Console.ReadLine();
-                Console.Write("Enter todays date?(Y/N)");
-                string userDate = Console.ReadLine();
-                if (userDate == "Y" || "y"){
-                    DateOnly date = DateOnly.FromDateTime(DateTime.Now);
-                }
-                else
-                {
-                    string date = Console.ReadLine()
-                }
-                if(decimal.TryParse(priceInput, out decimal price))
-                {
-                    //manager.Add(name,price,date);
-                    Console.WriteLine("Expense added successfully");
-                }
+                string name = Console.ReadLine() ?? "";
 
+                Console.Write("Please enter price: ");
+                string priceInput = Console.ReadLine() ?? "";
+
+                Console.Write("Is it todays date?(Y/N): ");
+                string userDate = Console.ReadLine() ?? "";
+
+                DateTime date = DateTime.Now;
+                bool dateIsValid = true;
+               
+               if (userDate.Trim().ToLower() != 'y')
+                {
+                    Console.Write("Enter the date (e.g. 2026-12-03):");
+                    string dateInput = Console.ReadLine() ?? "";
+                    dateIsValid = DateTime.TryParse(dateInput,out date);
+                }
+                
+                if(!decimal.TryParse(priceInput, out decimal price))
+                {
+                    Console.WriteLine("Invalid price!");
+                }
+                else if(!dateIsValid){
+                    Console.WriteLine("Invalid date!");
+                }
                 else
                 {
-                    Console.WriteLine("Invalid Price!");
+                    Expense ? added = manager.Add(name,price,date);
+
+                    if(added == null)
+                    {
+                        Console.WriteLine("Could not add: name can't be emptyand price must be above 0. ");
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Added {added.Name} with Id {added.Id}");
+                    }
                 }
-                manager
                 break;
+        
+
             case 2:
                 Console.WriteLine("See all items selected");
                 break;
